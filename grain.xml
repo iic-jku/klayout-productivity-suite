@@ -3,7 +3,7 @@
  <name>ProductivityPluginSuite</name>
  <token/>
  <hidden>false</hidden>
- <version>1.0.2</version>
+ <version>1.1.0</version>
  <api-version/>
  <title>Productivity Plugin Suite</title>
  <doc>Meta-Package for all IIC-JKU KLayout Plugins</doc>
@@ -16,43 +16,49 @@
  <depends>
   <name>AlignToolPlugin</name>
   <url/>
-  <version>0.23</version>
+  <version>0.24</version>
  </depends>
 
  <depends>
   <name>AutoBackupPlugin</name>
   <url/>
-   <version>0.6</version>
+   <version>0.8</version>
 </depends>
 
 <depends>
   <name>LayerShortcutsPlugin</name>
   <url/>
-  <version>0.19</version>
+  <version>0.22</version>
  </depends>
 
  <depends>
   <name>LibraryManagerPlugin</name>
   <url/>
-  <version>0.22</version>
+  <version>0.27</version>
  </depends>
 
 <depends>
   <name>MoveQuicklyToolPlugin</name>
   <url/>
-  <version>0.22</version> 
+  <version>0.23</version> 
+ </depends>
+
+<depends>
+  <name>NetlistImportPlugin</name>
+  <url/>
+  <version>0.1</version>
  </depends>
 
 <depends>
   <name>PinToolPlugin</name>
   <url/>
-  <version>0.5</version>
+  <version>0.6</version>
  </depends>
 
 <depends>
   <name>VectorFileExportPlugin</name>
   <url/>
-  <version>0.12</version>
+  <version>0.19</version>
  </depends>
 
  <authored-time/>
