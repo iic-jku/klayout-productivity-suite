@@ -44,6 +44,12 @@
  </depends>
 
 <depends>
+  <name>NetlistImportPlugin</name>
+  <url/>
+  <version>0.1</version>
+ </depends>
+
+<depends>
   <name>PinToolPlugin</name>
   <url/>
   <version>0.6</version>
