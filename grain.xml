@@ -3,7 +3,7 @@
  <name>ProductivityPluginSuite</name>
  <token/>
  <hidden>false</hidden>
- <version>1.1.0</version>
+ <version>1.1.1</version>
  <api-version/>
  <title>Productivity Plugin Suite</title>
  <doc>Meta-Package for all IIC-JKU KLayout Plugins</doc>
