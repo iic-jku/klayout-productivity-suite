@@ -97,3 +97,7 @@ bibliography: ../references.bib
 {{< pagebreak >}}
 
 {{< include _sec_vector_file_export.qmd >}}
+
+{{< pagebreak >}}
+
+{{< include _sec_netlist_import.qmd >}}
