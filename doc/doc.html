@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Martin Köhler">
-<meta name="dcterms.date" content="2026-06-08">
+<meta name="dcterms.date" content="2026-06-12">
 
 <title>KLayout Productivity Suite Documentation – KLayout Productivity Suite</title>
 <style>
@@ -81,9 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-24ec17b1d118e22da9c3ce69ed03299d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8320f7c4f68c0af75ae82ce5c8e2206e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-24ec17b1d118e22da9c3ce69ed03299d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7b46239bed692545bb4e7594965a6668.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-aeaae182288943887056fe2671ceaf91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7b46239bed692545bb4e7594965a6668.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -416,6 +416,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation"><span class="header-section-number">9.1</span> Installation</a></li>
   <li><a href="#usage-7" id="toc-usage-7" class="nav-link" data-scroll-target="#usage-7"><span class="header-section-number">9.2</span> Usage</a></li>
   </ul></li>
+  <li><a href="#netlist-import" id="toc-netlist-import" class="nav-link" data-scroll-target="#netlist-import"><span class="header-section-number">10</span> Netlist Import</a>
+  <ul class="collapse">
+  <li><a href="#usage-8" id="toc-usage-8" class="nav-link" data-scroll-target="#usage-8"><span class="header-section-number">10.1</span> Usage</a>
+  <ul class="collapse">
+  <li><a href="#netlist-source-page" id="toc-netlist-source-page" class="nav-link" data-scroll-target="#netlist-source-page"><span class="header-section-number">10.1.1</span> Netlist Source Page</a></li>
+  <li><a href="#tech-cell-mapping-page" id="toc-tech-cell-mapping-page" class="nav-link" data-scroll-target="#tech-cell-mapping-page"><span class="header-section-number">10.1.2</span> Tech Cell Mapping Page</a></li>
+  <li><a href="#layout-page" id="toc-layout-page" class="nav-link" data-scroll-target="#layout-page"><span class="header-section-number">10.1.3</span> Layout Page</a></li>
+  </ul></li>
+  </ul></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="doc.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
@@ -451,7 +460,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">June 8, 2026</p>
+      <p class="date">June 12, 2026</p>
     </div>
   </div>
   
@@ -470,18 +479,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="https://klayout.de">KLayout</a> is an open source VLSI layout viewer and editor.</p>
 <p>The <em>KLayout Productivity Suite</em> is a collection of plugins developed by the <a href="https://iic.jku.at"><strong>Department for Integrated Circuits (ICD), Johannes Kepler University (JKU)</strong></a> to enhance your layout design productivity.</p>
 <p>The available plugins are listed in the table below.</p>
-<!--
-| Title | Description | Repository URL | Issue tracking |
-|---|---|---|---|
-| Align Tool Plugin | Tool to align layout objects | <https://github.com/iic-jku/klayout-align-tool> | [![GitHub issues](https://img.shields.io/badge/issue_tracking-github-blue.svg)](https://github.com/iic-jku/klayout-align-tool/issues) |
-| Automatic Backups | Create automatic backups of edited layouts | <https://github.com/iic-jku/klayout-auto-backup> | [![GitHub issues](https://img.shields.io/badge/issue_tracking-github-blue.svg)](https://github.com/iic-jku/klayout-auto-backup/issues) |
-| Layer Shortcuts Plugin | Shortcuts to quickly change layer visibility | <https://github.com/iic-jku/klayout-layer-shortcuts> | [![GitHub issues](https://img.shields.io/badge/issue_tracking-github-blue.svg)](https://github.com/iic-jku/klayout-layer-shortcuts/issues) |
-| Library Manager Plugin | Library manager for hierarchical layouts | <https://github.com/iic-jku/klayout-library-manager> | [![GitHub issues](https://img.shields.io/badge/issue_tracking-github-blue.svg)](https://github.com/iic-jku/klayout-library-manager/issues) |
-| Move Quickly Tool Plugin | Tool to quickly move layout objects | <https://github.com/iic-jku/klayout-move-tool> | [![GitHub issues](https://img.shields.io/badge/issue_tracking-github-blue.svg)](https://github.com/iic-jku/klayout-move-tool/issues) |
-| Pin Tool Plugin | Efficient placement of pins | <https://github.com/iic-jku/klayout-pin-tool> | [![GitHub issues](https://img.shields.io/badge/issue_tracking-github-blue.svg)](https://github.com/iic-jku/klayout-pin-tool/issues) |
-| Plugin Utilities Library | Utility library used by various IIC KLayout plugins | <https://github.com/iic-jku/klayout-plugin-utils> | [![GitHub issues](https://img.shields.io/badge/issue_tracking-github-blue.svg)](https://github.com/iic-jku/klayout-plugin-utils/issues) |
-
--->
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -517,16 +514,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><a href="https://github.com/iic-jku/klayout-move-tool" class="uri">https://github.com/iic-jku/klayout-move-tool</a></td>
 </tr>
 <tr class="even">
+<td>Netlist Import Plugin</td>
+<td>Import netlist into layout</td>
+<td><a href="https://github.com/iic-jku/klayout-netlist-import" class="uri">https://github.com/iic-jku/klayout-netlist-import</a></td>
+</tr>
+<tr class="odd">
 <td>Pin Tool Plugin</td>
 <td>Efficient placement of pins</td>
 <td><a href="https://github.com/iic-jku/klayout-pin-tool" class="uri">https://github.com/iic-jku/klayout-pin-tool</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Plugin Utilities Library</td>
 <td>Utility library used by various IIC KLayout plugins</td>
 <td><a href="https://github.com/iic-jku/klayout-plugin-utils" class="uri">https://github.com/iic-jku/klayout-plugin-utils</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Vector File Export Plugin</td>
 <td>Plugin to export layouts as vector files (PDF, SVG)</td>
 <td><a href="https://github.com/iic-jku/klayout-vector-file-export" class="uri">https://github.com/iic-jku/klayout-vector-file-export</a></td>
@@ -553,7 +555,7 @@ Tip
 <section id="acknowledgements" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="acknowledgements"><span class="header-section-number">1.2</span> Acknowledgements</h2>
 <p>This project is funded by the JKU/SAL <a href="https://research.jku.at/de/projects/jku-lit-sal-intelligent-wireless-systems-lab-iws-lab/">IWS Lab</a>, a collaboration of <a href="https://jku.at">Johannes Kepler University</a> and <a href="https://silicon-austria-labs.com">Silicon Austria Labs</a>.</p>
-<div class="quarto-layout-panel" data-layout-nrow="1" data-layout-ncol="2">
+<div class="quarto-layout-panel" data-layout-ncol="2" data-layout-nrow="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
@@ -1995,22 +1997,110 @@ Figure&nbsp;16: Setup Automatic Backups
 <p>So an example could look like</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">klayout-vector-export</span> <span class="at">--in</span> ./layout.gds <span class="at">--out</span> ./layout.pdf <span class="at">--tech</span> sg13g2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Most of the settings are the same as in the GUI, apart from the visible texts and layers as the CLI does not have that data from klayout.</p>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="netlist-import" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Netlist Import</h1>
+<p>Import a SPICE netlist and place cell instances.</p>
+<p>Features:</p>
+<ul>
+<li>Supports SPICE cells, PCells, layout-internal static cells, and external static cells</li>
+<li>Technology cell mapping files (JSON) for each PDK provide the default cell mapping</li>
+<li>Configurable placement pitch and origin</li>
+</ul>
+<section id="usage-8" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="usage-8"><span class="header-section-number">10.1</span> Usage</h2>
+<p>After installation, the <em>Netlist Import</em> dialog can be accessed via <em>File</em> → <em>Import</em> → <em>Netlist</em></p>
+<p>The <em>Netlist Import</em> dialog follows a master/detail layout:</p>
+<ul>
+<li><em>Master (Left Side):</em> List of configuration pages</li>
+<li><em>Detail (Right Side):</em> Displays the currently selected configuration page</li>
+</ul>
+<p>At the bottom left, buttons are provided to load and save configuration settings as a runset.</p>
+<p>At the bottom right, the <em>Import</em> button starts the import process, while <em>Cancel</em> closes the dialog. Any unsaved settings will be lost.</p>
+<p>Imported instances are inserted into the currently selected top cell. For example, in a newly created layout, instances are inserted into the cell <code>TOP</code> (or into a custom top cell if one has been configured).</p>
+<section id="netlist-source-page" class="level3" data-number="10.1.1">
+<h3 data-number="10.1.1" class="anchored" data-anchor-id="netlist-source-page"><span class="header-section-number">10.1.1</span> Netlist Source Page</h3>
+<p>Use the file picker to select a <em>Source File</em>.</p>
+<p>The <em>Netlist Content</em> tree view is automatically populated with the contents of the netlist. It displays both cells and the instances contained within them.</p>
+<p>To represent top-level instances (belonging to an implicit top-level cell), the layout top cell is used as a tree node.</p>
+<p>Currently, only <em>SPICE Netlist (Simulation Format)</em> is supported. Therefore, KLayout-LVS CDL netlists cannot be imported.</p>
+<p>The netlist hierarchy is currently preserved; flattening is not yet supported.</p>
+<p>The <em>Import Mode</em> combo box defines how each cell is handled:</p>
+<ul>
+<li><em>Ignore:</em> Do not import the cell</li>
+<li><em>New Cell:</em> Create a new layout cell</li>
+<li><em>Tech Cell Mapping:</em> Instantiate the cell according to the <em>Tech Cell Mapping</em> (see the next section)</li>
+<li><em>Netlist Cell:</em> The cell is defined within the SPICE netlist</li>
+<li><em>External Static Cell:</em> Replace the cell or instance with an instance of a static cell from an external library</li>
+</ul>
+<p>The <em>Import Settings</em> column displays additional information depending on the selected <em>Import Mode</em>:</p>
+<ul>
+<li><em>Tech Cell Mapping</em>: Displays the library and cell configured on the <em>Tech Cell Mapping Page</em></li>
+<li><em>External Static Cell</em>: Provides combo boxes for selecting the <em>Library</em> and <em>Cell</em> to instantiate</li>
+</ul>
+<p>Pressing <em>Reload Netlist</em> reloads the netlist and discards any unsaved changes.</p>
+<div id="fig-netlist-import-source-page" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-netlist-import-source-page-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/netlist-import/klayout-netlist-importer-netlist-page.jpg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-netlist-import-source-page-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17: Netlist Import: Netlist Source Page
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="tech-cell-mapping-page" class="level3" data-number="10.1.2">
+<h3 data-number="10.1.2" class="anchored" data-anchor-id="tech-cell-mapping-page"><span class="header-section-number">10.1.2</span> Tech Cell Mapping Page</h3>
+<p>If a technology mapping JSON file exists for the layout technology, the table is populated automatically from that file.</p>
+<p>If support for your PDK is missing, feel free to open an issue. Ideally, include a pull request that provides the corresponding JSON mapping file. The <a href="https://github.com/iic-jku/klayout-netlist-import/blob/main/pdks/ihp-sg13g2.json"><strong>IHP <code>sg13g2</code> JSON file</strong></a> can serve as a useful starting point.</p>
+<div id="fig-netlist-import-tech-cell-mapping-page" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-netlist-import-tech-cell-mapping-page-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/netlist-import/klayout-netlist-importer-tech-cell-mapping-page.jpg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-netlist-import-tech-cell-mapping-page-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18: Netlist Import: Tech Cell Mapping Page
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="layout-page" class="level3" data-number="10.1.3">
+<h3 data-number="10.1.3" class="anchored" data-anchor-id="layout-page"><span class="header-section-number">10.1.3</span> Layout Page</h3>
+<p>The <em>Layout Page</em> provides the following <em>Placement Options</em>:</p>
+<ul>
+<li><em>Placement Origin:</em> Coordinates of the first placed instance</li>
+<li><em>Pitch:</em> Distance between adjacent placed instances</li>
+</ul>
+<div id="fig-netlist-import-layout-page" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-netlist-import-layout-page-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/netlist-import/klayout-netlist-importer-layout-page.jpg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-netlist-import-layout-page-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19: Netlist Import: Layout Page
+</figcaption>
+</figure>
+</div>
 
 
+</section>
 </section>
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>Apache-2.0 license</div></div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{köhler2026,
   author = {Köhler, Martin},
   title = {KLayout {Productivity} {Suite} {Documentation}},
-  date = {2026-06-08},
+  date = {2026-06-12},
   url = {https://iic-jku.github.io/klayout-productivity-suite},
   doi = {10.5281/zenodo.17822159},
   langid = {en-US}
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-köhler2026" class="csl-entry quarto-appendix-citeas" role="listitem">
 Köhler, Martin. 2026. <span>“KLayout Productivity Suite
-Documentation.”</span> June 8. <a href="https://doi.org/10.5281/zenodo.17822159">https://doi.org/10.5281/zenodo.17822159</a>.
+Documentation.”</span> June 12. <a href="https://doi.org/10.5281/zenodo.17822159">https://doi.org/10.5281/zenodo.17822159</a>.
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
