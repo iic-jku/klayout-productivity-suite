@@ -15,7 +15,7 @@ date: last-modified
 license: "Apache-2.0 license"
 copyright:
   holder: "Martin Köhler, Patrick Fath, Harald Pretl and co-authors, Johannes Kepler University."
-  year: 2024-2025
+  year: 2025-2026
 citation:
   doi: "10.5281/zenodo.17822159"
   url: https://iic-jku.github.io/klayout-productivity-suite
