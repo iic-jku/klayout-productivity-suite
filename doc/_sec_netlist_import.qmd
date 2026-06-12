@@ -1,0 +1,93 @@
+---
+filters: ["inline-file-filter.lua"]
+---
+::: {.content-hidden}
+Copyright (C) 2025-2026 Martin Köhler and co-authors (martin.koehler@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+# Netlist Import {#netlist-import}
+
+Import a SPICE netlist and place cell instances.
+
+Features:
+
+- Supports SPICE cells, PCells, layout-internal static cells, and external static cells
+- Technology cell mapping files (JSON) for each PDK provide the default cell mapping
+- Configurable placement pitch and origin
+
+## Usage  
+
+After installation, the *Netlist Import* dialog can be accessed via *File* → *Import* → *Netlist*
+
+The *Netlist Import* dialog follows a master/detail layout:
+
+- *Master (Left Side):* List of configuration pages
+- *Detail (Right Side):* Displays the currently selected configuration page
+
+At the bottom left, buttons are provided to load and save configuration settings as a runset.
+
+At the bottom right, the *Import* button starts the import process, while *Cancel* closes the dialog.
+Any unsaved settings will be lost.
+
+Imported instances are inserted into the currently selected top cell. For example, in a newly created layout, instances are inserted into the cell `TOP` (or into a custom top cell if one has been configured).
+
+### Netlist Source Page
+
+Use the file picker to select a *Source File*.
+
+The *Netlist Content* tree view is automatically populated with the contents of the netlist.
+It displays both cells and the instances contained within them.
+
+To represent top-level instances (belonging to an implicit top-level cell), the layout top cell is used as a tree node.
+
+Currently, only *SPICE Netlist (Simulation Format)* is supported. Therefore, KLayout-LVS CDL netlists cannot be imported.
+
+The netlist hierarchy is currently preserved; flattening is not yet supported.
+
+The *Import Mode* combo box defines how each cell is handled:
+
+- *Ignore:* Do not import the cell
+- *New Cell:* Create a new layout cell
+- *Tech Cell Mapping:* Instantiate the cell according to the *Tech Cell Mapping* (see the next section)
+- *Netlist Cell:* The cell is defined within the SPICE netlist
+- *External Static Cell:* Replace the cell or instance with an instance of a static cell from an external library
+
+The *Import Settings* column displays additional information depending on the selected *Import Mode*:
+
+- *Tech Cell Mapping*: Displays the library and cell configured on the *Tech Cell Mapping Page*
+- *External Static Cell*: Provides combo boxes for selecting the *Library* and *Cell* to instantiate
+
+Pressing *Reload Netlist* reloads the netlist and discards any unsaved changes.
+
+![Netlist Import: Netlist Source Page](figures/netlist-import/klayout-netlist-importer-netlist-page.jpg){#fig-netlist-import-source-page}
+
+### Tech Cell Mapping Page
+
+If a technology mapping JSON file exists for the layout technology, the table is populated automatically from that file.
+
+If support for your PDK is missing, feel free to open an issue. Ideally, include a pull request that provides the corresponding JSON mapping file.
+The [**IHP `sg13g2` JSON file**](https://github.com/iic-jku/klayout-netlist-import/blob/main/pdks/ihp-sg13g2.json) can serve as a useful starting point.
+
+
+![Netlist Import: Tech Cell Mapping Page](figures/netlist-import/klayout-netlist-importer-tech-cell-mapping-page.jpg){#fig-netlist-import-tech-cell-mapping-page}
+
+### Layout Page
+
+The *Layout Page* provides the following *Placement Options*:
+
+- *Placement Origin:* Coordinates of the first placed instance
+- *Pitch:* Distance between adjacent placed instances
+
+![Netlist Import: Layout Page](figures/netlist-import/klayout-netlist-importer-layout-page.jpg){#fig-netlist-import-layout-page}
