@@ -22,7 +22,7 @@
  <depends>
   <name>AutoBackupPlugin</name>
   <url/>
-   <version>0.8</version>
+   <version>0.9</version>
 </depends>
 
 <depends>
