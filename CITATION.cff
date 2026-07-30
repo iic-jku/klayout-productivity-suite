@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these plugins or base your work on it, please cite as below."
+authors:
+- family-names: Köhler
+  given-names: Martin
+  orcid: https://orcid.org/0009-0002-1780-6169
+title: "GitHub repository of the KLayout Productivity Plugin Suite"
+date-released: 2025-12-04
+url: https://github.com/iic-jku/klayout-productivity-suite
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.17822626
