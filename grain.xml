@@ -3,7 +3,7 @@
  <name>ProductivityPluginSuite</name>
  <token/>
  <hidden>false</hidden>
- <version>1.1.1</version>
+ <version>1.1.2</version>
  <api-version/>
  <title>Productivity Plugin Suite</title>
  <doc>Meta-Package for all IIC-JKU KLayout Plugins</doc>
@@ -16,7 +16,7 @@
  <depends>
   <name>AlignToolPlugin</name>
   <url/>
-  <version>0.24</version>
+  <version>0.28</version>
  </depends>
 
  <depends>
@@ -40,19 +40,19 @@
 <depends>
   <name>MoveQuicklyToolPlugin</name>
   <url/>
-  <version>0.23</version> 
+  <version>0.25</version>
  </depends>
 
 <depends>
   <name>NetlistImportPlugin</name>
   <url/>
-  <version>0.3</version>
+  <version>0.12</version>
  </depends>
 
 <depends>
   <name>PinToolPlugin</name>
   <url/>
-  <version>0.6</version>
+  <version>0.7</version>
  </depends>
 
 <depends>
